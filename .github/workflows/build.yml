@@ -123,7 +123,7 @@ jobs:
     name: "${{ inputs.kernel_version }}.${{ inputs.display_sub || inputs.sub_level }}-${{ inputs.android_version }}-${{ inputs.os_patch_level }}-${{ inputs.ksu_variant }}"
     runs-on: ubuntu-24.04
     # repo sync 重试（3 x 20 分钟）+ 完整构建需要 60 分钟以上的余量
-    timeout-minutes: 90
+    timeout-minutes: 150
 
     env:
       KSU_VARIANT: ${{ inputs.ksu_variant }}
@@ -1245,7 +1245,7 @@ jobs:
         uses: nick-fields/retry@v4
         with:
           shell: bash
-          timeout_minutes: 30
+          timeout_minutes: 60
           max_attempts: 3
           retry_on: timeout
           command: bash "$GITHUB_WORKSPACE/scripts/build_kernel.sh" compile
